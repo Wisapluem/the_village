@@ -3,18 +3,15 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>The Village Workspace — Interactive Prototype</title>
-<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=9pk-AdVsnYNMK5ryRRzuakd1NY6-Qii3nMNkSp6BGLL8qbqjCVZvkwvpHGj2MkVl0f9lIj5rWKE6fGW3eORsI5gtW2OXWnJ_yzwHlMHXg2CfV4D7HuCXWOYTnQDiU_FmkJk-5BaRJSLrm5Nk1Ed4XraHrD-r8jhb8hMZRhbO2Zv0ARYRWQ_7QHUx6CYLujhyhanlcGZqhzHpxdnKeK2hDpvRiAP9Ql7C_92td5pAGi8HzTGjT__CsuB2mzdki4vWFVEqXouIqpRCJdKUkaCRV-qaoX6PiYKsw-AfAFUTOfKzjF6WfUp-EcX5x4cFY7xqb5PGasNyZoOqDBJcswww6-WO98x0hpLSFDUt14YOKFw" charset="UTF-8"></script><style>
+<title>The Village Workspace — Local Popups</title>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=eqLXalocth0pmFNSaSaI9YTlTZHBXzqzMWU0wr-wniRvJ8BAVDi1NzHbYFB1jhIb8rB1L6CI5Aw50k2ulAqNMUThAlqoPIyxjfB9zE0b4zCYVenJkbCV0yLE8SkAM8lF9EG-EFI1v5U9g2Wyl0kxROEMB3y4p5KGFG8_-SpNigQhLcKhimeaW4dhbsBPCBDE6YsKGuVFtCJrKxXtbrGwqiJkwiFoA1NeJiBvGNoDC4crUs0hMjoQTeiLZLIZCAmguEgrMowGPDqpJ8qIxKbk9fh2wkA8cYopiGWzTxGfI-EV1tQ8flyxcXUdOOf7hedb_fScohF_V2QpceLG507tca9hfwytz82eVlR6OziESrg" charset="UTF-8"></script><style>
 :root{
   --paper:rgba(255,250,238,.92);
-  --paper-soft:rgba(255,250,238,.72);
   --ink:#3e2b1d;
   --muted:#7a6047;
   --sage:#7f9f63;
   --sage-dark:#5f7f49;
   --gold:#e4c36b;
-  --wood:#7b4e2e;
-  --soil:#8d5d3d;
   --shadow:rgba(63,38,17,.24);
 }
 *{box-sizing:border-box}
@@ -62,28 +59,59 @@ h1{font-size:clamp(20px,2.5vw,30px);letter-spacing:-.04em}
 }
 .hotspot:hover{background:rgba(255,255,255,.10);outline:2px solid rgba(255,250,238,.55)}
 .hotspot:hover::after{opacity:1;transform:translateX(-50%) translateY(-14px)}
-.barn{left:68%;top:24%;width:16%;height:20%}
+
+.barn{left:8%;top:30%;width:18%;height:22%}
 .field{left:36%;top:36%;width:30%;height:30%}
-.cart{left:76%;top:48%;width:14%;height:15%}
-.stream{left:0%;top:41%;width:17%;height:48%}
+.cart{left:75%;top:42%;width:17%;height:20%}
+.stream{left:0%;top:50%;width:17%;height:42%}
 .home{left:72%;top:68%;width:20%;height:24%}
-/* Grounding well hotspot removed as requested */
 
 .marker{
   position:absolute;width:18px;height:18px;border-radius:50%;background:rgba(255,250,238,.92);
   box-shadow:0 0 0 8px rgba(255,250,238,.22),0 0 28px rgba(255,255,255,.8);
-  pointer-events:none;animation:pulse 2.8s ease-in-out infinite;
+  pointer-events:none;animation:pulse 2.8s ease-in-out infinite;z-index:4;
 }
-.m1{left:75%;top:30%}.m2{left:50%;top:50%}.m3{left:83%;top:53%}.m4{left:8%;top:64%}.m5{left:82%;top:76%}
+.m1{left:17%;top:38%}.m2{left:50%;top:50%}.m3{left:83%;top:50%}.m4{left:8%;top:69%}.m5{left:82%;top:76%}
 
 .panel{
-  position:absolute;right:18px;top:18px;width:min(410px,calc(100% - 36px));
+  position:absolute;width:min(410px,calc(100% - 36px));
   max-height:calc(100% - 36px);overflow:auto;padding:18px;border-radius:26px;
   background:rgba(255,250,238,.94);backdrop-filter:blur(18px);
   box-shadow:0 24px 74px rgba(45,28,14,.25);
-  opacity:0;transform:translateY(12px);pointer-events:none;transition:.28s;
+  opacity:0;transform:scale(.88);transform-origin:center center;pointer-events:none;transition:opacity .22s ease, transform .26s cubic-bezier(.18,.9,.25,1.15);
+  z-index:10;
 }
-.panel.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.panel.show{opacity:1;transform:scale(1);pointer-events:auto}
+.panel::before{
+  content:"";position:absolute;width:18px;height:18px;background:rgba(255,250,238,.94);
+  transform:rotate(45deg);box-shadow:-4px -4px 12px rgba(45,28,14,.04);
+}
+.panel.barnPanel{left:6%;top:18%}
+.panel.barnPanel::before{left:48px;bottom:-9px}
+.panel.fieldPanel{left:50%;top:18%;translate:-50% 0;}
+.panel.fieldPanel::before{left:50%;bottom:-9px}
+.panel.cartPanel{right:5%;top:20%}
+.panel.cartPanel::before{right:52px;bottom:-9px}
+.panel.streamPanel{left:3%;bottom:7%;top:auto}
+.panel.streamPanel::before{left:48px;top:-9px}
+.panel.homePanel{right:4%;bottom:7%;top:auto}
+.panel.homePanel::before{right:54px;top:-9px}
+.panel.welcomePanel{left:50%;top:16%;translate:-50% 0;}
+.panel.welcomePanel::before{display:none}
+
+
+.panelClose{
+ position:absolute;top:12px;right:12px;
+ width:38px;height:38px;border:none;border-radius:50%;
+ background:rgba(255,255,255,.75);
+ color:#5a4636;font-size:20px;font-weight:700;
+ cursor:pointer;
+ box-shadow:0 6px 16px rgba(0,0,0,.08);
+ transition:.2s;
+}
+.panelClose:hover{transform:scale(1.06);background:white;}
+.panelClose:active{transform:scale(.96);}
+
 .panel h2{font-size:22px;margin-bottom:8px}.panel p{color:var(--muted);line-height:1.45;margin-bottom:12px}
 .task{
   display:flex;gap:10px;align-items:center;padding:11px;margin:9px 0;border-radius:17px;
@@ -142,7 +170,7 @@ button.ghost{background:rgba(255,255,255,.6);color:var(--ink)}
   position:absolute;left:50%;bottom:18px;transform:translate(-50%,18px);opacity:0;
   max-width:min(760px,calc(100% - 36px));padding:14px 18px;border-radius:999px;
   background:rgba(255,250,238,.94);backdrop-filter:blur(16px);color:var(--ink);
-  box-shadow:0 18px 50px rgba(45,28,14,.22);transition:.35s;z-index:8;
+  box-shadow:0 18px 50px rgba(45,28,14,.22);transition:.35s;z-index:15;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .harvest{
@@ -161,8 +189,8 @@ body.shield .workspace::after{
 @keyframes harvestFly{
   0%{transform:translate(-50%,-50%) scale(.6);opacity:0}
   15%{opacity:1}
-  55%{transform:translate(160px,-130px) scale(1.08) rotate(8deg)}
-  100%{transform:translate(330px,-20px) scale(.55);opacity:0}
+  55%{transform:translate(230px,-115px) scale(1.08) rotate(8deg)}
+  100%{transform:translate(390px,-35px) scale(.55);opacity:0}
 }
 @keyframes sparkle{
   0%{transform:translate(0,0) scale(.4);opacity:0}
@@ -173,6 +201,11 @@ body.shield .workspace::after{
 @media(max-width:760px){
   body{overflow:auto}.app{height:auto;min-height:100vh}.workspace{height:72vh}
   .topbar{align-items:flex-start;flex-direction:column}.hotspot::after{display:none}
+  .panel,.panel.barnPanel,.panel.fieldPanel,.panel.cartPanel,.panel.streamPanel,.panel.homePanel,.panel.welcomePanel{
+    left:18px;right:18px;top:18px;bottom:auto;width:auto;translate:0 0;transform:scale(.88);
+  }
+  .panel.show{transform:scale(1)}
+  .panel::before{display:none}
 }
 </style>
 </head>
@@ -183,7 +216,7 @@ body.shield .workspace::after{
       <div class="logo">🌾</div>
       <div>
         <h1>The Village Workspace</h1>
-        <p class="sub">งานอยู่ในหมู่บ้านที่ปลอดภัย — หยิบเมล็ดจากโรงนา ปลูกในแปลง แล้วส่งผลผลิตต่อ</p>
+        <p class="sub">Flow ซ้าย → ขวา: โรงนาเก็บงาน → แปลงปลูก → เกวียนส่งต่อ → บ้านพัก</p>
       </div>
     </div>
     <div>
@@ -202,11 +235,12 @@ body.shield .workspace::after{
     <button class="hotspot stream" data-label="🌊 Stream + Grounding" onclick="togglePanel('stream')"></button>
     <button class="hotspot home" data-label="🏡 Shield Home" onclick="togglePanel('home')"></button>
 
-    <section class="panel show" id="panel">
+    <section class="panel show welcomePanel" id="panel">
+      <button class="panelClose" onclick="closePanel()" aria-label="Close">×</button>
       <h2>🏡 ยินดีต้อนรับกลับหมู่บ้าน</h2>
-      <p>เวอร์ชันนี้คลิกจุดเดิมซ้ำเพื่อปิดหน้าต่างได้แล้ว และลองลาก task จาก The Barn มาวางใน Active Plot ได้ครับ</p>
+      <p>เอาเส้น/ลูกศรออกแล้วครับ และ popup จะโผล่ใกล้ตำแหน่งที่คลิกแทน เช่น โรงนาฝั่งซ้าย แปลงกลาง เกวียนฝั่งขวา</p>
       <div class="btnrow">
-        <button class="action" onclick="togglePanel('barn')">เปิดโรงนา</button>
+        <button class="action" onclick="togglePanel('barn')">เปิดโรงนาฝั่งซ้าย</button>
         <button class="action ghost" onclick="closePanel()">ซ่อนหน้าต่าง</button>
       </div>
     </section>
@@ -223,6 +257,8 @@ let activePanel="welcome";
 let activeTask=null;
 let harvestItems=[];
 let draggedTask=null;
+
+const panelClasses=["welcomePanel","barnPanel","fieldPanel","cartPanel","streamPanel","homePanel"];
 
 const tasks=[
   {id:"landing",icon:"🌱",title:"ออกแบบหน้า Landing Page",step:"Next: เปิดเฉพาะ Hero Section · 2h"},
@@ -242,7 +278,7 @@ function getTask(id){return tasks.find(t=>t.id===id)}
 function barnHtml(){
   const remaining=tasks.filter(t=>!activeTask || t.id!==activeTask.id);
   return `<h2>🏚️ The Barn — โรงนาเก็บเสบียง</h2>
-    <p>ลากถุงเมล็ดพันธุ์จากโรงนาไปวางใน Active Plot ได้เลย งานอื่นจะยังนอนนิ่งอยู่ตรงนี้ ไม่รบกวนสมอง</p>
+    <p>ลากถุงเมล็ดพันธุ์จากบ้านฝั่งซ้ายไปวางใน Active Plot กลางหมู่บ้านได้เลย งานอื่นจะยังนอนนิ่งอยู่ตรงนี้</p>
     ${remaining.map(renderTask).join("") || `<div class="task"><div class="seed">🧺</div><div><b>โรงนาว่างชั่วคราว</b><span>ตอนนี้มีงานอยู่ในแปลงแล้ว</span></div></div>`}
     <div class="btnrow">
       <button class="action" onclick="plantTask('${remaining[0]?.id || "landing"}')">หยิบเมล็ดถุงแรกไปปลูก</button>
@@ -251,8 +287,8 @@ function barnHtml(){
 }
 
 function fieldHtml(){
-  return `<h2>🌱 The Active Plot — แปลงปลูกวันนี้</h2>
-    <p>${activeTask ? "ตอนนี้มีต้นกล้าอยู่ในแปลงแล้ว โฟกัสแค่ต้นนี้พอ ต้นอื่นยังอยู่ในโรงนาอย่างปลอดภัย" : "ลาก task จาก The Barn มาวางตรงแปลงนี้ หรือกดปุ่มปลูกเมล็ดก็ได้ครับ"}</p>
+  return `<h2>🌱 Active Plot — แปลงปลูกกลางหมู่บ้าน</h2>
+    <p>${activeTask ? "ตอนนี้มีต้นกล้าอยู่ในแปลงแล้ว โฟกัสแค่ต้นนี้พอ" : "ลาก task จาก The Barn ฝั่งซ้ายมาวางตรงแปลงนี้ หรือกดปุ่มปลูกเมล็ดก็ได้ครับ"}</p>
     <div class="dropzone ${activeTask ? "" : "ready"}" id="dropzone">
       ${activeTask ? `
         <div class="plotCard">
@@ -268,7 +304,7 @@ function fieldHtml(){
         <div>
           <div style="font-size:36px;margin-bottom:6px">□</div>
           <b>แปลงว่าง</b><br>
-          ลากถุงเมล็ดจากโรงนามาวางตรงนี้
+          ลากถุงเมล็ดจากโรงนาฝั่งซ้ายมาวางตรงนี้
         </div>`}
     </div>
     <div class="btnrow">
@@ -278,8 +314,8 @@ function fieldHtml(){
 }
 
 function cartHtml(){
-  return `<h2>🚜 Harvest Handover — เกวียนส่งต่อ</h2>
-    <p>ผลผลิตที่เก็บเกี่ยวแล้วจะมารวมอยู่ในเกวียนนี้ ก่อนส่งต่อให้เพื่อนร่วมทีมแบบนุ่ม ๆ</p>
+  return `<h2>🚜 Harvest Handover — เกวียนฝั่งขวา</h2>
+    <p>ผลผลิตที่เก็บเกี่ยวแล้วจะมารวมอยู่ในเกวียนฝั่งขวา ก่อนส่งต่อให้เพื่อนร่วมทีมแบบนุ่ม ๆ</p>
     <div class="handoverBasket">
       ${harvestItems.length ? harvestItems.map(item=>`
         <div class="productItem"><span class="productIcon">🧺</span><div><b>${item.title}</b><span class="sub">พร้อมส่งต่อให้เพื่อนร่วมทีม</span></div></div>`).join("") :
@@ -293,9 +329,9 @@ function cartHtml(){
 
 function streamHtml(){
   return `<h2>🌊 Stream Break + Grounding</h2>
-    <p>รวม Grounding Well เข้ามาไว้ที่ลำธารแล้วครับ ใช้เป็นพื้นที่พักระบบประสาทและดึงสติกลับสู่ปัจจุบันในจุดเดียว</p>
+    <p>รวม Grounding Well เข้ามาไว้ที่ลำธารแล้ว ใช้เป็นพื้นที่พักระบบประสาทและดึงสติกลับสู่ปัจจุบันในจุดเดียว</p>
     <div class="task"><div class="seed">🌊</div><div><b>Stream Break</b><span>มองลำธาร 20 วินาที แล้วหายใจออกยาว ๆ</span></div></div>
-    <div class="task"><div class="seed">🌳</div><div><b>Sensory Grounding</b><span>หาสิ่งสีเขียว/น้ำตาลในภาพ 3 อย่าง: ต้นไม้ ดิน หลังคาฟาง ภูเขา</span></div></div>
+    <div class="task"><div class="seed">🌳</div><div><b>Sensory Grounding</b><span>หาสิ่งสีเขียว/น้ำตาลในภาพ 3 อย่าง</span></div></div>
     <div class="btnrow">
       <button class="action" onclick="showToast('หายใจเข้า 2 จังหวะ แล้วผ่อนออกยาว ๆ เหมือนลมผ่านลำธาร')">เริ่ม Stream Break</button>
       <button class="action ghost" onclick="showToast('ดีมาก สมองกลับมาอยู่กับปัจจุบันแล้ว')">ฉันเห็นครบ 3 อย่างแล้ว</button>
@@ -303,7 +339,7 @@ function streamHtml(){
 }
 
 function homeHtml(){
-  return `<h2>🏡 Shield Home — บ้านปลอดภัย</h2>
+  return `<h2>🏡 Shield Home — บ้านพักฝั่งขวา</h2>
     <p>ผลผลิตที่เพื่อนส่งมาในวันหยุดจะถูกวางไว้หน้ารั้วบ้านแบบนิ่ง ๆ ระบบจะเปิดให้จัดการอีกครั้งวันจันทร์ 9.00 น.</p>
     <div class="task"><div class="seed">🧊</div><div><b>ผลผลิตถูกถนอมไว้</b><span>คืนนี้พักได้ งานไม่ได้หายไป และไม่ได้วิ่งไล่คุณ</span></div></div>
     <div class="btnrow"><button class="action" onclick="toggleShield()">เปิด/ปิด Shield Mode</button></div>`;
@@ -313,13 +349,19 @@ function htmlFor(type){
   return {barn:barnHtml,field:fieldHtml,cart:cartHtml,stream:streamHtml,home:homeHtml}[type]();
 }
 
+function setPanelClass(type){
+  panelClasses.forEach(c=>panel.classList.remove(c));
+  panel.classList.add(`${type}Panel`);
+}
+
 function togglePanel(type){
   if(panel.classList.contains("show") && activePanel===type){
     closePanel();
     return;
   }
   activePanel=type;
-  panel.innerHTML=htmlFor(type);
+  setPanelClass(type);
+  panel.innerHTML=`<button class="panelClose" onclick="closePanel()" aria-label="Close">×</button>`+htmlFor(type);
   panel.classList.add("show");
   attachDnD();
 }
@@ -376,7 +418,7 @@ function harvest(){
   activeTask=null;
   harvestItems.unshift(item);
   animateHarvest();
-  showToast("เก็บเกี่ยวแล้ว ผลผลิตกำลังลอยไปที่ Harvest Handover");
+  showToast("เก็บเกี่ยวแล้ว ผลผลิตกำลังลอยไปที่ Harvest Handover ฝั่งขวา");
   setTimeout(()=>togglePanel("cart"),900);
 }
 
@@ -392,8 +434,8 @@ function animateHarvest(){
     sp.textContent=i%3===0?"✨":(i%3===1?"🌾":"·");
     sp.style.left=`calc(50% + ${Math.random()*80-40}px)`;
     sp.style.top=`calc(50% + ${Math.random()*60-30}px)`;
-    sp.style.setProperty("--sx", `${Math.random()*240+80}px`);
-    sp.style.setProperty("--sy", `${Math.random()*-180-20}px`);
+    sp.style.setProperty("--sx", `${Math.random()*260+100}px`);
+    sp.style.setProperty("--sy", `${Math.random()*-170-15}px`);
     sp.style.animationDelay=`${Math.random()*0.35}s`;
     workspace.appendChild(sp);
     setTimeout(()=>sp.remove(),1300);
